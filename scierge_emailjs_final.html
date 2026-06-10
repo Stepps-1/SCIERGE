@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #06060a;
+      color: #f0f0f5;
+      padding: 32px 16px;
+      margin: 0;
+    }
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      background: #12121a;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(45,212,191,0.15);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, rgba(45,212,191,0.14) 0%, rgba(45,212,191,0.04) 100%);
+      border-bottom: 1px solid rgba(45,212,191,0.15);
+      padding: 28px 32px 24px;
+    }
+    .header-logo {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #2dd4bf;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f0f0f5;
+      margin: 0 0 6px;
+    }
+    .header p {
+      font-size: 13px;
+      color: #6b7280;
+      margin: 0;
+    }
+
+    /* Body */
+    .body {
+      padding: 28px 32px;
+    }
+
+    /* Section label */
+    .section-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #2dd4bf;
+      margin: 24px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-label:first-child { margin-top: 0; }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(45,212,191,0.15);
+    }
+
+    /* Fields */
+    .field-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .field {
+      flex: 1;
+      background: #1a1a25;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #2dd4bf;
+      margin-bottom: 4px;
+    }
+    .value {
+      font-size: 14px;
+      color: #f0f0f5;
+      word-break: break-word;
+    }
+    .value.mono {
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      background: #06060a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 4px;
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    /* Service badge */
+    .service-badge {
+      display: inline-block;
+      background: rgba(45,212,191,0.12);
+      border: 1px solid rgba(45,212,191,0.3);
+      color: #2dd4bf;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-top: 2px;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px dashed rgba(45,212,191,0.15);
+      margin: 24px 0;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0a0a0f;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-brand {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #2dd4bf;
+    }
+    .footer-meta {
+      font-size: 11px;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <img src="https://i.postimg.cc/0QjYR32G/Chat-GPT-Image-May-22-2026-08-42-56-AM.png" alt="SCIERGE" style="height:64px; width:auto; display:block; margin-bottom:16px; mix-blend-mode:lighten;">
+      <h1>New Service Request</h1>
+      <p>A client has submitted a quote request via scierge.it.com</p>
+    </div>
+
+    <!-- Body -->
+    <div class="body">
+
+      <!-- Client -->
+      <div class="section-label">👤 Client</div>
+      <div class="field-row">
+        <div class="field">
+          <div class="label">Name</div>
+          <div class="value">{{from_name}}</div>
+        </div>
+        <div class="field">
+          <div class="label">Email</div>
+          <div class="value">{{from_email}}</div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="label">Phone / WhatsApp</div>
+        <div class="value">{{phone}}</div>
+      </div>
+
+      <!-- Service -->
+      <div class="section-label">✨ Service Requested</div>
+      <div class="field">
+        <div class="label">Service</div>
+        <div><span class="service-badge">{{service}}</span></div>
+      </div>
+
+      <!-- Flight Details (only populated when Flight Booking is selected) -->
+      <div class="section-label">🛫 Flight Details</div>
+      <div class="field">
+        <div class="label">Flight Info</div>
+        <div class="value mono">{{flight_details}}</div>
+      </div>
+
+      <!-- Preferences -->
+      <div class="section-label">📋 Preferences</div>
+      <div class="field-row">
+        <div class="field">
+          <div class="label">Preferred Date</div>
+          <div class="value">{{preferred_date}}</div>
+        </div>
+        <div class="field">
+          <div class="label">Preferred Time</div>
+          <div class="value">{{preferred_time}}</div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="label">How They Found Us</div>
+        <div class="value">{{source}}</div>
+      </div>
+
+      <!-- Special Requests -->
+      <div class="section-label">💬 Special Requests / Notes</div>
+      <div class="field">
+        <div class="label">Message</div>
+        <div class="value mono">{{requests}}</div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="field">
+        <div class="label">Submitted</div>
+        <div class="value">{{submission_date}}</div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <img src="https://i.postimg.cc/0QjYR32G/Chat-GPT-Image-May-22-2026-08-42-56-AM.png" alt="SCIERGE" style="height:36px; width:auto; display:block; mix-blend-mode:lighten;">
+      <span class="footer-meta">admin@scierge.it.com &nbsp;·&nbsp; Respond within 24 hrs</span>
+    </div>
+
+  </div>
+</body>
+</html>
+
